@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover Technology | ERP, IT Services and Business Solutions</title>
+<meta name="description" content="Rover Technology guides clients to succeed through innovative business solutions: ERP implementation, technology consulting, web development, IT infrastructure and support. On-premise and cloud, since 2021.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230B1F3A'/%3E%3Cpath d='M8 27c6-14 18-17 26-15M8 27c7-9 15-11 22-9M8 27c8-5 12-6 17-5' stroke='%230284C7' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0B1F3A; --slate:#1E3A5F; --blue:#0284C7; --blue-dark:#026aa2; --gold:#D97706;
+  --white:#FFFFFF; --surface:#F8FAFC; --ink:#0F172A; --body:#475569; --line:#E2E8F0;
+  --on-navy:#CBD5E1;
+  --font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --radius:10px; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.14);
+  --wrap:1160px; --header-h:68px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+body{margin:0;font-family:var(--font);color:var(--body);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{color:var(--ink);line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--ink);padding:8px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo{height:58px;width:auto;background:#fff;border-radius:8px;padding:3px 8px}
+footer .logo{height:76px}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-weight:800;font-size:17px;letter-spacing:.01em}
+.brand-sub{font-size:10.5px;color:var(--on-navy);margin-top:4px;letter-spacing:.06em}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--on-navy);text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-bottom-color:var(--blue)}
+.nav-cta{padding:10px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;width:44px;height:44px;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:#fff;position:relative;content:"";transition:transform .25s,background .25s}
+.menu-btn span::before{position:absolute;top:-6px}
+.menu-btn span::after{position:absolute;top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.drawer{display:none}
+
+/* Hero */
+.hero{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 40%,rgba(2,132,199,.22),transparent 60%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:88px 0 72px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,4.6vw,3.7rem);font-weight:800;max-width:15ch;letter-spacing:-.03em}
+.hero-lead{margin-top:22px;font-size:1.125rem;max-width:56ch;color:var(--on-navy)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.route{width:100%;height:auto;overflow:visible}
+.route .arc{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+.route .a1{stroke:#0284C7;stroke-width:5;animation-delay:.1s}
+.route .a2{stroke:#38A8DC;stroke-width:3.5;animation-delay:.3s}
+.route .a3{stroke:#7CC4EA;stroke-width:2.5;animation-delay:.5s}
+.route .a4{stroke:rgba(255,255,255,.35);stroke-width:1.5;animation-delay:.7s}
+.route .node{opacity:0;animation:pop .5s ease forwards}
+.route .n1{animation-delay:1.3s}.route .n2{animation-delay:1.5s}.route .n3{animation-delay:1.7s}
+.route text{fill:var(--on-navy);font-size:13px;font-family:var(--font);opacity:0;animation:pop .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.trust{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{padding:26px 24px 28px 0}
+.trust div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.12)}
+.trust strong{display:block;color:#fff;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.trust strong.gold{color:#F59E0B}
+.trust span{font-size:14px;color:var(--on-navy)}
+
+/* Sections */
+section{padding:96px 0}
+.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800}
+.sec-head p{margin-top:14px;font-size:1.0625rem}
+.badge{display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+
+/* About strip */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800}
+.about p+p{margin-top:16px}
+.facts{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.facts div{padding:20px 24px;display:flex;gap:16px;align-items:baseline}
+.facts div+div{border-top:1px solid var(--line)}
+.facts b{color:var(--ink);min-width:150px;font-weight:700}
+
+/* Tabs */
+.tablist{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:14px 22px;color:var(--body);font-weight:600;font-size:15px;white-space:nowrap;transition:color .2s,border-color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.panel{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.6rem;font-weight:800}
+.panel .tag{margin-top:8px;color:var(--blue);font-weight:600}
+.panel p.lead{margin-top:16px}
+.panel h4{font-size:.95rem;color:var(--ink);margin:0 0 10px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.checks li{position:relative;padding-left:26px}
+.checks li::before{content:"";position:absolute;left:0;top:.4em;width:14px;height:8px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg) scale(.9)}
+.side{display:grid;gap:22px;align-content:start}
+.side-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.fit{display:grid;gap:10px}
+.fit-row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;font-size:14px}
+.fit-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fit-bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .5s cubic-bezier(.3,.7,.2,1)}
+.deploy{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Services */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 18px;border-radius:99px;font-weight:600;font-size:14.5px;transition:all .2s}
+.filter:hover{border-color:var(--blue);color:var(--blue)}
+.filter[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.svc[hidden]{display:none}
+.svc.wide{grid-column:1/-1}
+.svc h3{font-size:1.3rem;font-weight:800}
+.svc>p{margin-top:10px;max-width:70ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
+.pills li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;color:var(--ink);font-weight:500}
+.sub-list{display:grid;gap:14px;margin-top:20px}
+.sub-list div{padding-top:14px;border-top:1px solid var(--line)}
+.sub-list b{color:var(--ink);display:block}
+.sub-list span{font-size:15px}
+.oem{font-size:13.5px;color:var(--body);margin-top:6px}
+
+/* Training */
+.dark{background:var(--navy);color:var(--on-navy)}
+.dark h2,.dark h3{color:#fff}
+.train{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.train h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800}
+.train p{margin-top:16px}
+.styles{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.styles span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 14px;font-size:14px;color:#fff}
+.calc{background:var(--slate);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:30px}
+.calc h3{font-size:1.25rem}
+.field{margin-top:20px}
+.field label,.field .lbl{display:block;font-size:14px;color:var(--on-navy);margin-bottom:8px;font-weight:600}
+.money{display:flex;gap:8px}
+.money select,.money input{background:var(--navy);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:12px 14px;font:inherit;font-size:1.05rem}
+.money select{width:92px}
+.money input{flex:1;min-width:0;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--on-navy);padding:12px;font-weight:700;transition:background .2s,color .2s}
+.seg button+button{border-left:1px solid rgba(255,255,255,.25)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.result{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15)}
+.result .big{font-size:2.3rem;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.result .big small{font-size:.95rem;font-weight:500;color:var(--on-navy);letter-spacing:0;margin-left:6px}
+.compare{margin-top:18px;display:grid;gap:10px}
+.cmp{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;font-size:14px}
+.cmp .track{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.cmp .track i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.cmp.c13 i{background:#94A3B8}
+.cmp.c17 i{background:#F59E0B}
+.cmp b{color:#fff}
+.note{margin-top:18px;padding:14px 16px;border-radius:8px;font-size:14.5px;background:rgba(0,0,0,.2);border-left:3px solid #94A3B8;color:var(--on-navy)}
+.note.good{border-left-color:#F59E0B}
+.note strong{color:#fff}
+.fine{font-size:12.5px;margin-top:14px;color:#94A3B8}
+
+/* Industry */
+.ind{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.ind-nav{display:grid;gap:6px}
+.ind-nav button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 16px;font-weight:600;color:var(--ink);transition:all .2s}
+.ind-nav button:hover{border-color:var(--blue)}
+.ind-nav button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ind-body{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px;min-height:340px}
+.ind-body h3{font-size:1.5rem;font-weight:800}
+.ind-body .checks{margin-top:18px}
+.lang{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.lang-note{font-size:14.5px}
+.lang .seg{width:190px;border-color:var(--line)}
+.lang .seg button{color:var(--ink);padding:9px}
+.lang .seg button+button{border-left-color:var(--line)}
+.lang .seg button[aria-pressed="true"]{color:#fff}
+.ind-body[dir="rtl"] .checks li{padding-left:0;padding-right:26px}
+.ind-body[dir="rtl"] .checks li::before{left:auto;right:0;transform:rotate(-135deg) scale(.9) scaleY(-1)}
+.ind-body[dir="rtl"]{font-size:1.06rem;line-height:1.9}
+.mini{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.mini small{display:block;font-size:12.5px;color:var(--body)}
+.mini b{font-size:1.3rem;color:var(--ink)}
+.mini b.gold{color:var(--gold)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:800}
+.contact p{margin-top:16px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{color:var(--ink);display:block}
+form.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+form label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+form input,form select,form textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:11px 13px}
+form textarea{min-height:110px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:3px solid rgba(2,132,199,.3);border-color:var(--blue)}
+.err{color:#B91C1C;font-size:13px;margin-top:4px;min-height:0}
+.ok{display:none;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;border-radius:8px;padding:14px 16px;font-weight:600}
+.ok.show{display:block}
+
+/* Footer */
+footer{background:var(--navy);color:var(--on-navy);padding:56px 0 28px;font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.foot h4{color:#fff;font-size:14.5px;margin-bottom:12px;letter-spacing:0}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot a{text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
+.foot p{margin-top:14px;max-width:34ch}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#94A3B8}
+
+/* Responsive */
+.hero-grid>*,.about>*,.train>*,.contact>*,.ind>*,.panel>*{min-width:0}
+.money input,.money select{min-width:0}
+@media (max-width:960px){
+  .hero-grid,.about,.train,.contact{grid-template-columns:1fr;gap:40px}
+  .hero-grid{padding:56px 0 48px}
+  .route-wrap{max-width:440px}
+  .panel{grid-template-columns:1fr;padding:26px}
+  .ind{grid-template-columns:1fr}
+  .ind-nav{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .foot{grid-template-columns:1fr 1fr}
+  .trust{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0;padding-left:0}
+  .trust div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+}
+@media (max-width:860px){
+  .nav-links,.nav>.nav-cta{display:none}
+  .menu-btn{display:flex}
+  .drawer{display:block;position:fixed;inset:var(--header-h) 0 0 0;background:var(--navy);padding:24px;transform:translateX(100%);transition:transform .3s ease;z-index:40;visibility:hidden;overflow-y:auto}
+  .drawer.open{transform:none;visibility:visible}
+  .drawer a.link{display:block;color:#fff;text-decoration:none;font-size:1.2rem;font-weight:600;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .drawer .btn{margin-top:24px;width:100%}
+}
+@media (max-width:680px){
+  section{padding:64px 0}
+  .svc-grid{grid-template-columns:1fr}
+  form.card{grid-template-columns:1fr;padding:22px}
+  .facts div{flex-direction:column;gap:2px}
+  .mini{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+  .ind-body,.svc{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Rover Technology home">
+      <img class="logo" src="data:image/jpeg;base64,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" alt="Rover Technology - Fast Track Services">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industry">Industry Suite</a></li>
+      <li><a href="#training">Training &amp; Support</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary nav-cta" href="#contact">Request a Consultation</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a class="link" href="#solutions">Solutions</a>
+  <a class="link" href="#services">Services</a>
+  <a class="link" href="#industry">Industry Suite</a>
+  <a class="link" href="#training">Training &amp; Support</a>
+  <a class="link" href="#contact">Contact</a>
+  <a class="btn btn-primary" href="#contact">Request a Consultation</a>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Guiding Clients Succeed through Innovative Business Solutions</h1>
+        <p class="hero-lead">Business technology and IT services with proven ROI since 2021. We plan, implement, train and support ERP systems for small, medium, large and global enterprises, on-premise or in the cloud.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#solutions">Explore Solutions</a>
+          <a class="btn btn-ghost" href="#contact">Schedule Discovery Call</a>
+        </div>
+      </div>
+      <div class="route-wrap" aria-hidden="true">
+        <svg class="route" viewBox="0 0 420 340">
+          <path class="arc a4" pathLength="1" d="M20 300C90 120 250 40 400 70"/>
+          <path class="arc a1" pathLength="1" d="M20 300C100 170 240 110 390 130"/>
+          <path class="arc a2" pathLength="1" d="M20 300C110 215 230 175 370 190"/>
+          <path class="arc a3" pathLength="1" d="M20 300C120 255 220 240 340 245"/>
+          <g class="node n1"><circle cx="20" cy="300" r="8" fill="#fff"/></g>
+          <g class="node n2"><circle cx="390" cy="130" r="7" fill="#D97706"/></g>
+          <g class="node n3"><circle cx="370" cy="190" r="6" fill="#fff"/><circle cx="340" cy="245" r="5" fill="#fff"/></g>
+          <text x="32" y="324" style="animation-delay:1.4s">Plan</text>
+          <text x="250" y="104" style="animation-delay:1.6s">Measurable ROI</text>
+          <text x="262" y="226" style="animation-delay:1.8s">Cloud / On-premise</text>
+        </svg>
+      </div>
+    </div>
+    <div class="trust">
+      <div><strong>2021</strong><span>Operating since</span></div>
+      <div><strong>Cloud + On-prem</strong><span>Deployment on your terms</span></div>
+      <div><strong class="gold">150+</strong><span>E-commerce sites built</span></div>
+      <div><strong class="gold">15+ yrs</strong><span>Average consulting experience</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about">
+    <div>
+      <h2>Boutique delivery, enterprise-grade results</h2>
+      <p>Rover Technology (RT) has been a leading provider of Business Technology Solutions and IT Services since 2021. We excel in multi-site ERP implementations, sophisticated customizations and vertical add-ons, backed by a boutique customer experience.</p>
+      <p>A well-executed implementation gives your business a competitive advantage. We pride ourselves on a history of project success and consistent ROI for clients who reap benefits well beyond their investment.</p>
+    </div>
+    <div class="facts">
+      <div><b>Client range</b><span>Local small and mid-sized companies through prestigious global firms</span></div>
+      <div><b>Platforms</b><span>On-premise solutions and state-of-the-art cloud platforms</span></div>
+      <div><b>Specialties</b><span>Multi-site ERP, custom vertical add-ons, domain expertise across industries</span></div>
+      <div><b>Languages</b><span>English and Arabic interfaces</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="alt" id="solutions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Core ERP and business solutions</h2>
+      <p>We have implementation, support and training expertise across four platforms. Select one to see where it fits best.</p>
+    </div>
+    <div role="tablist" aria-label="ERP platforms" class="tablist" id="solTabs"></div>
+    <div id="solPanel"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Services from first workshop to daily support</h2>
+      <p>RT has implemented multiple ERP, CRM and HRMS systems with a proven track record, and supports all your Microsoft solution and IT needs.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter services"></div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="dark" id="training">
+  <div class="wrap train">
+    <div>
+      <span class="badge">ERP and professional training</span>
+      <h2 style="margin-top:16px">Training is where ERP budgets are won or lost</h2>
+      <p>Surveys show most IT professionals worry about whether end users will adopt a new ERP. Reports show that companies spending about <strong style="color:#fff">13%</strong> of planning costs on end-user training often run out of budget before the project completes. Companies that invest <strong style="color:#F59E0B">17% or more</strong> see smoother adoption and stronger returns.</p>
+      <p>We analyze how people in your company learn, then tailor the program, from search-based to contextual learning, so staff get comfortable with the new system quickly.</p>
+      <div class="styles"><span>Search-based learning</span><span>Contextual learning</span><span>Tailored to your teams</span></div>
+      <p style="margin-top:28px"><b style="color:#fff">Support after go-live.</b> Choose phone or email product and technical support. Training and consultation can be fee-for-service, or a committed-contract program built for your organization. Helpdesk covers online, telephone, email and fax, and on-site support suits new features, new solutions or users taking on new roles.</p>
+    </div>
+    <div class="calc" role="group" aria-labelledby="calcTitle">
+      <h3 id="calcTitle">Training investment estimator</h3>
+      <div class="field">
+        <label for="budget">Estimated total ERP project budget</label>
+        <div class="money">
+          <select id="cur" aria-label="Currency"><option>USD</option><option>AED</option><option>SAR</option><option>PKR</option><option>EUR</option><option>GBP</option></select>
+          <input id="budget" type="text" inputmode="numeric" value="500,000" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="allocLbl">Training allocation</span>
+        <div class="seg" role="group" aria-labelledby="allocLbl">
+          <button type="button" data-pct="13" aria-pressed="false">13% typical</button>
+          <button type="button" data-pct="17" aria-pressed="true">17%+ recommended</button>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big"><span id="outAmt">0</span><small id="outLbl">for end-user training</small></div>
+        <div class="compare">
+          <div class="cmp c13"><span>13%</span><div class="track"><i id="b13"></i></div><b id="v13"></b></div>
+          <div class="cmp c17"><span>17%</span><div class="track"><i id="b17"></i></div><b id="v17"></b></div>
+        </div>
+        <div class="note" id="risk"></div>
+        <p class="fine">Illustrative planning estimate based on the 13% vs 17% guidance. Your actual allocation depends on scope, users and learning needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY -->
+<section class="alt" id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>IT solutions for your industry</h2>
+      <p>Our property and lease management suite is built for real estate operators, with a fully bilingual English and Arabic interface.</p>
+    </div>
+    <div class="ind">
+      <div class="ind-nav" role="tablist" aria-label="Industry suite modules" id="indNav" aria-orientation="vertical"></div>
+      <div class="ind-body" id="indBody" role="tabpanel">
+        <div class="lang">
+          <p class="lang-note"><span class="badge">Bilingual ready</span>&nbsp; Switch the interface language to preview.</p>
+          <div class="seg" role="group" aria-label="Interface language">
+            <button type="button" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+          </div>
+        </div>
+        <div id="indContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Request a consultation</h2>
+      <p>Tell us about your organization and what you want to improve. A consultant will reply with next steps.</p>
+      <ol class="steps">
+        <li><div><b>Share your goals</b>Company size, current systems and what is not working.</div></li>
+        <li><div><b>Discovery call</b>We ask the right questions, and listen.</div></li>
+        <li><div><b>Tailored proposal</b>Platform, scope, training and support options for your business.</div></li>
+      </ol>
+    </div>
+    <form class="card" id="form" novalidate>
+      <div><label for="name">Full name</label><input id="name" required autocomplete="name"><div class="err" data-for="name"></div></div>
+      <div><label for="email">Work email</label><input id="email" type="email" required autocomplete="email"><div class="err" data-for="email"></div></div>
+      <div><label for="company">Company</label><input id="company" autocomplete="organization"></div>
+      <div><label for="size">Organization size</label>
+        <select id="size"><option>Small</option><option>Medium</option><option>Large</option><option>Global enterprise</option></select></div>
+      <div class="full"><label for="interest">I am interested in</label>
+        <select id="interest"><option>ERP implementation</option><option>Technology consulting</option><option>Web design and development</option><option>IT infrastructure and network services</option><option>Support and helpdesk</option><option>ERP training</option><option>Property and lease management suite</option></select></div>
+      <div class="full"><label for="msg">How can we help?</label><textarea id="msg"></textarea></div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="full"><button class="btn btn-primary" type="submit">Request a Consultation</button></div>
+      <div class="full ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img class="logo" src="data:image/jpeg;base64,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" alt="Rover Technology - Fast Track Services"></a>
+        <p>Guiding Clients Succeed through Innovative Business Solutions.</p>
+      </div>
+      <div><h4>Solutions</h4><ul><li><a href="#solutions">Rover ERP</a></li><li><a href="#solutions">Microsoft Dynamics 365</a></li><li><a href="#solutions">Microsoft Business Central</a></li><li><a href="#solutions">ERPNext</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Implementation</a></li><li><a href="#services">Consulting</a></li><li><a href="#services">Web development</a></li><li><a href="#services">Infrastructure</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#training">Training &amp; Support</a></li><li><a href="#industry">Industry Suite</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; <span id="yr">2026</span> Rover Technology (RT). All rights reserved.</span><span>Operating since 2021</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+$("#yr").textContent=new Date().getFullYear();
+
+/* ---------- Mobile drawer ---------- */
+const menuBtn=$("#menuBtn"), drawer=$("#drawer");
+function setMenu(open){
+  drawer.classList.toggle("open",open);
+  menuBtn.setAttribute("aria-expanded",open);
+  menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
+  document.body.style.overflow=open?"hidden":"";
+}
+menuBtn.addEventListener("click",()=>setMenu(!drawer.classList.contains("open")));
+$$("a",drawer).forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open")){setMenu(false);menuBtn.focus();}});
+matchMedia("(min-width:861px)").addEventListener("change",e=>{if(e.matches)setMenu(false)});
+
+/* ---------- Active nav link ---------- */
+const links=$$(".nav-links a");
+const io=new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting){
+    links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+en.target.id));
+  }});
+},{rootMargin:"-45% 0px -50% 0px"});
+$$("main section[id]").forEach(s=>io.observe(s));
+
+/* ---------- Generic roving tabs ---------- */
+function tabKeys(list,tabs,activate,vertical){
+  list.addEventListener("keydown",e=>{
+    const keys=vertical?["ArrowDown","ArrowUp"]:["ArrowRight","ArrowLeft"];
+    const i=tabs.indexOf(document.activeElement); if(i<0)return;
+    let n=null;
+    if(e.key===keys[0])n=(i+1)%tabs.length;
+    else if(e.key===keys[1])n=(i-1+tabs.length)%tabs.length;
+    else if(e.key==="Home")n=0; else if(e.key==="End")n=tabs.length-1;
+    if(n!==null){e.preventDefault();tabs[n].focus();activate(n);}
+  });
+}
+
+/* ---------- Solutions ---------- */
+const SOL=[
+ {n:"Rover ERP",tag:"Our own ERP, with vertical add-ons",
+  lead:"RT's ERP platform with sophisticated customizations and vertical add-ons, including the property and lease management suite shown below.",
+  fit:{"Small":3,"Medium":4,"Large":3,"Global":1},sizes:"Small to large organizations",
+  scope:["Multi-site ERP implementation","Custom vertical add-ons and extensions","Data migration and system integration","User training and ongoing support"],deploy:["On-premise","Cloud"]},
+ {n:"Microsoft Dynamics 365",tag:"Enterprise ERP and CRM from Microsoft",
+  lead:"For organizations that need connected finance, operations and customer management at scale, backed by the Microsoft ecosystem.",
+  fit:{"Small":1,"Medium":3,"Large":4,"Global":4},sizes:"Medium, large and global enterprises",
+  scope:["Solution planning and requirements definition","Configuration, customization and integration","Multi-site and multi-entity rollouts","Training, support and helpdesk"],deploy:["On-premise","Cloud"]},
+ {n:"Microsoft Business Central",tag:"All-in-one business management",
+  lead:"A complete ERP for growing companies that want finance, supply chain and operations in one system, with room to scale.",
+  fit:{"Small":4,"Medium":4,"Large":2,"Global":1},sizes:"Small to mid-sized businesses",
+  scope:["Implementation and configuration","Financial management policy and procedure setup","Data migration from legacy systems","End-user training and support contracts"],deploy:["On-premise","Cloud"]},
+ {n:"ERPNext",tag:"Flexible, modern open-source ERP",
+  lead:"A flexible ERP for companies that want a modern, adaptable system without heavy licensing overhead.",
+  fit:{"Small":4,"Medium":3,"Large":2,"Global":1},sizes:"Small and mid-sized organizations",
+  scope:["Implementation and process fit","Software customization and new app development","Integration with web and e-commerce","Training and support"],deploy:["On-premise","Cloud"]}
+];
+const solTabs=$("#solTabs"), solPanel=$("#solPanel");
+function renderSol(i){
+  const s=SOL[i];
+  $$(".tab",solTabs).forEach((t,k)=>{t.setAttribute("aria-selected",k===i);t.tabIndex=k===i?0:-1});
+  const rows=Object.entries(s.fit).map(([k,v])=>`<div class="fit-row"><span>${k}</span><div class="fit-bar"><i style="width:0" data-w="${v*25}"></i></div></div>`).join("");
+  solPanel.innerHTML=`<div class="panel" role="tabpanel" id="solp" aria-labelledby="soltab${i}">
+    <div><h3>${s.n}</h3><p class="tag">${s.tag}</p><p class="lead">${s.lead}</p>
+      <h4 style="margin-top:26px">Implementation, support and training scope</h4>
+      <ul class="checks">${s.scope.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    <div class="side">
+      <div class="side-box"><h4>Best fit: ${s.sizes}</h4><div class="fit">${rows}</div></div>
+      <div class="side-box"><h4>Deployment options</h4><div class="deploy">${s.deploy.map(d=>`<span class="chip on">${d}</span>`).join("")}</div></div>
+      <a class="btn btn-primary" href="#contact">Discuss ${s.n}</a>
+    </div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$(".fit-bar i",solPanel).forEach(b=>b.style.width=b.dataset.w+"%")));
+}
+SOL.forEach((s,i)=>{
+  const b=document.createElement("button");b.className="tab";b.type="button";b.id="soltab"+i;b.setAttribute("role","tab");b.setAttribute("aria-controls","solp");b.textContent=s.n;
+  b.addEventListener("click",()=>renderSol(i));solTabs.appendChild(b);
+});
+tabKeys(solTabs,$$(".tab",solTabs),renderSol,false);
+renderSol(0);
+
+/* ---------- Services ---------- */
+const SVC=[
+ {id:"impl",cat:"Implementation",wide:true,t:"Implementation Services",
+  d:"End-to-end ERP, CRM and HRMS implementation, from planning to compliance, with a proven track record.",
+  items:["Solution Planning","Requirements Definition","Business Process Optimization","Financial Management Policy & Procedure Definition","Software Configuration","Data Migration","User Training","System Integration","Software Customization","New Application Development","IT Security / Controls","Business Continuity / Disaster Recovery Plans","Regulatory Compliance","IT Audit Consultancy","Business Process Outsourcing (BPO)"]},
+ {id:"cons",cat:"Consulting",t:"Technology Consulting",
+  d:"Maximizing your investment means seeing the big picture without losing the smallest details. We align people, processes and technology so strategic goals are met. We ask the right questions, listen, and implement solutions quickly and cost-effectively.",
+  items:["15+ years average technical experience","Deep industry knowledge","People, process and technology alignment"]},
+ {id:"web",cat:"Web",t:"Web Designing & Development",
+  d:"An in-house team experimenting with innovative ideas to turn website designs into real business value.",
+  sub:[["Custom Application Development","Stunning, robust, secure and scalable web apps built with agile methodology for flexibility and faster delivery."],
+       ["CMS","Content management systems that combine market trends with your business requirements."],
+       ["E-Commerce","Custom-designed stores, drawing on more than 150 e-commerce sites built."],
+       ["MEAN Stack Development","Full-stack JavaScript: MongoDB, Express, AngularJS and Node.js for high-performing, scalable apps."],
+       ["Social Media Apps","Real-time messaging, rewards & loyalty, contests, surveys and more."]]},
+ {id:"infra",cat:"Infrastructure",t:"IT Infrastructure & Network Services",
+  d:"Global service and support for data center and network equipment. Uptime is the priority.",
+  sub:[["Storage Maintenance","EMC, Hitachi, NetApp, Dell, HP, Oracle and IBM, with flexible service level agreements."],
+       ["Server Support Services","Dell, IBM and HP, across x86 and Unix environments."],
+       ["Network Hardware Support","Support after warranty ends for wireless access points, fiber channel switches and network directors from Cisco, Brocade and HP."]]},
+ {id:"sup",cat:"Support",wide:true,t:"Support Consulting & Helpdesk",
+  d:"Reliable ERP support when you need it. Choose product and technical support by phone or email, with training and consultation as fee-for-service or a committed contract tailored to your organization.",
+  sub:[["Helpdesk Support","Online, telephone, email and fax. A skilled team resolves technical problems with clear, simple solutions."],
+       ["On-Site Support","Ideal when rolling out new features or solutions, or when users take on new roles and tasks."]]}
+];
+const cats=["All",...SVC.map(s=>s.cat)];
+const filters=$("#filters"), grid=$("#svcGrid");
+SVC.forEach(s=>{
+  const el=document.createElement("article");el.className="svc"+(s.wide?" wide":"");el.dataset.cat=s.cat;
+  let body="";
+  if(s.items)body=`<ul class="pills">${s.items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+  if(s.sub)body=`<div class="sub-list">${s.sub.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>`;
+  el.innerHTML=`<h3>${s.t}</h3><p>${s.d}</p>${body}`;grid.appendChild(el);
+});
+cats.forEach((c,i)=>{
+  const b=document.createElement("button");b.className="filter";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",i===0);
+  b.addEventListener("click",()=>{
+    $$(".filter",filters).forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $$(".svc",grid).forEach(a=>{a.hidden=!(c==="All"||a.dataset.cat===c)});
+    const vis=$$(".svc:not([hidden])",grid);
+    $$(".svc",grid).forEach(a=>a.classList.remove("wide"));
+    if(c!=="All"&&vis.length===1)vis[0].classList.add("wide");
+    else SVC.forEach((s,k)=>{if(s.wide)grid.children[k].classList.add("wide")});
+  });
+  filters.appendChild(b);
+});
+
+/* ---------- Training calculator ---------- */
+const budget=$("#budget"),cur=$("#cur");let pct=17;
+const num=()=>parseFloat(budget.value.replace(/[^0-9.]/g,""))||0;
+const fmt=v=>cur.value+" "+Math.round(v).toLocaleString("en-US");
+function calc(){
+  const b=num(),a13=b*.13,a17=b*.17;
+  $("#outAmt").textContent=fmt(b*pct/100);
+  $("#outLbl").textContent=pct+"% for end-user training";
+  $("#v13").textContent=fmt(a13);$("#v17").textContent=fmt(a17);
+  $("#b13").style.width=(13/17*100)+"%";$("#b17").style.width="100%";
+  const n=$("#risk");
+  if(!b){n.className="note";n.innerHTML="Enter your project budget to see an estimate.";return;}
+  if(pct===13){
+    n.className="note";
+    n.innerHTML=`<strong>Higher adoption risk.</strong> Projects at about 13% often run short of budget before completion. Moving to 17% adds ${fmt(a17-a13)} to training and helps protect the rest of the investment.`;
+  }else{
+    n.className="note good";
+    n.innerHTML=`<strong>Stronger adoption outlook.</strong> At 17% or more, teams adopt the system more smoothly and projects are more likely to finish within budget and deliver ROI.`;
+  }
+}
+budget.addEventListener("input",()=>{
+  const raw=budget.value.replace(/[^0-9]/g,"");
+  budget.value=raw?Number(raw).toLocaleString("en-US"):"";calc();
+});
+cur.addEventListener("change",calc);
+$$(".seg[aria-labelledby=allocLbl] button").forEach(b=>b.addEventListener("click",()=>{
+  pct=+b.dataset.pct;$$(".seg[aria-labelledby=allocLbl] button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc();
+}));
+calc();
+
+/* ---------- Industry suite ---------- */
+const IND=[
+ {k:"easy",en:{n:"Easy to use",h:"Easy to use",l:["User-adjustable menus and layouts","Forms and reports available as built-in options","Language interface in both English and Arabic"]},
+  ar:{n:"سهولة الاستخدام",h:"سهولة الاستخدام",l:["قوائم وتخطيطات قابلة للتعديل من قبل المستخدم","نماذج وتقارير متاحة كخيار مدمج","واجهة بلغتين: الإنجليزية والعربية"]}},
+ {k:"prop",en:{n:"Property management",h:"Property management",l:["Up to 3 hierarchies: Property Group, Property, and individual unit or floor","Maintain unit types such as apartments, villas, offices and shops","Maintain rent values and standard rates"]},
+  ar:{n:"إدارة العقارات",h:"إدارة العقارات",l:["حتى 3 مستويات هرمية: مجموعة العقارات، العقار، والوحدة الفردية أو الطابق","إدارة أنواع الوحدات مثل الشقق والفلل والمكاتب والمحلات","إدارة قيم الإيجار والأسعار القياسية"]}},
+ {k:"lease",en:{n:"Lease management",h:"Lease management",l:["Multiple options for single and merged units","Payment frequency: monthly, quarterly, half-yearly or yearly","Generate lease contracts and keep PDF archives of signed contracts"]},
+  ar:{n:"إدارة عقود الإيجار",h:"إدارة عقود الإيجار",l:["خيارات متعددة للوحدات المفردة والمدمجة","تكرار الدفع: شهري، ربع سنوي، نصف سنوي أو سنوي","إنشاء عقود الإيجار وحفظ أرشيف PDF للعقود الموقعة"]}},
+ {k:"renew",en:{n:"Lease renewals",h:"Lease renewals",l:["Full history of rent appraisals","Renew with a longer duration or upgraded terms and conditions","Increase or decrease the lease amount at renewal"]},
+  ar:{n:"تجديد العقود",h:"تجديد العقود",l:["سجل كامل لتقييمات الإيجار","التجديد بمدة أطول أو بشروط وأحكام محدّثة","زيادة أو تخفيض قيمة الإيجار عند التجديد"]}},
+ {k:"an",en:{n:"Analytics",h:"Analytics",l:["Analytical report on tenant ageing","Dashboard by occupancy, gross revenue and vacant space"],mini:["Occupancy","Gross revenue","Vacant space"]},
+  ar:{n:"التحليلات",h:"التحليلات",l:["تقرير تحليلي لأعمار ديون المستأجرين","لوحة معلومات حسب الإشغال وإجمالي الإيرادات والمساحات الشاغرة"],mini:["الإشغال","إجمالي الإيرادات","المساحات الشاغرة"]}}
+];
+let iIdx=0,lang="en";
+const indNav=$("#indNav"),indBody=$("#indBody"),indContent=$("#indContent");
+function renderInd(){
+  const L=IND[iIdx][lang];
+  indBody.setAttribute("dir",lang==="ar"?"rtl":"ltr");
+  indBody.setAttribute("lang",lang);
+  $$("button",indNav).forEach((b,k)=>{b.textContent=IND[k][lang].n;b.setAttribute("aria-selected",k===iIdx);b.tabIndex=k===iIdx?0:-1});
+  indContent.innerHTML=`<h3>${L.h}</h3><ul class="checks">${L.l.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+IND.forEach((m,i)=>{
+  const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");
+  b.addEventListener("click",()=>{iIdx=i;renderInd()});indNav.appendChild(b);
+});
+tabKeys(indNav,$$("button",indNav),i=>{iIdx=i;renderInd()},true);
+$$(".lang .seg button").forEach(b=>b.addEventListener("click",()=>{
+  lang=b.dataset.lang;$$(".lang .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderInd();
+}));
+renderInd();
+
+/* ---------- Contact form ---------- */
+const form=$("#form");
+form.addEventListener("submit",e=>{
+  e.preventDefault();let ok=true;
+  const set=(id,m)=>{$(`.err[data-for=${id}]`).textContent=m;if(m)ok=false;};
+  set("name",$("#name").value.trim()?"":"Enter your full name.");
+  set("email",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#email").value)?"":"Enter a valid work email, like name@company.com.");
+  if(!ok){$(".err:not(:empty)",form).previousElementSibling.focus();return;}
+  const o=$("#ok"),btn=$("button[type=submit]",form),TO="smehboob_alam@hotmail.com";
+  const data={name:$("#name").value.trim(),email:$("#email").value.trim(),company:$("#company").value.trim(),
+    organization_size:$("#size").value,interested_in:$("#interest").value,message:$("#msg").value.trim(),
+    _subject:"New consultation request from "+$("#name").value.trim()+" - Rover Technology website",
+    _replyto:$("#email").value.trim(),_template:"table",_captcha:"false"};
+  const hp=$("#hp").value; if(hp){return;}
+  const show=(html,bad)=>{o.innerHTML=html;o.classList.add("show");o.style.cssText=bad?"background:#FEF2F2;border-color:#FECACA;color:#991B1B":"";};
+  const label=btn.textContent;btn.disabled=true;btn.textContent="Sending...";o.classList.remove("show");
+  fetch("https://formsubmit.co/ajax/"+TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+    .then(r=>r.json().then(j=>{if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||"failed");}))
+    .then(()=>{show("Thank you, "+data.name.split(" ")[0]+". Your request has been sent. We will reply to "+data.email+".");form.reset();})
+    .catch(()=>{
+      const body=encodeURIComponent("Name: "+data.name+"\nEmail: "+data.email+"\nCompany: "+data.company+"\nSize: "+data.organization_size+"\nInterest: "+data.interested_in+"\n\n"+data.message);
+      show("We could not send your request from this page. <a href=\"mailto:"+TO+"?subject="+encodeURIComponent("Consultation request")+"&body="+body+"\">Send it by email instead</a>.",true);
+    })
+    .finally(()=>{btn.disabled=false;btn.textContent=label;});
+});
+})();
+</script>
+</body>
+</html>
